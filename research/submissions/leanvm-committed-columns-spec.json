@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM committedColumns exact: membership is no q_keccak slot and not a KECCAK output column, nodup, increasing",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four clauses about committedColumns, the guest prover's list of committed global columns: (1) c is in committedColumns layout iff c < layout.placements.length, keccakSlot c = none, and c is not in keccakOutputColumns; (2) the list is duplicate-free; (3) it is strictly increasing in global column order; (4) its length is at most layout.placements.length. Together these pin exactly which columns colGroupOrder groups by kappa source for the col_group_order hint: every global column but the KECCAK value lanes, each once, in order.",
+  "novelty": "Candidate review dated 2026-12-14 reports 0 GitHub code-search hits for committedColumns in MuncleUscles/verified-ethereum, 0 issue/PR search hits for committedColumns in that repository, and no submission slug or open-PR title mentioning committedcolumns (577 research slugs and 1,021 open PR titles checked the same day). The pinned upstream defines committedColumns in formal/Statement/LeanVmGuestProver.lean lines 388-391 with the doc comment 'The committed columns: every global column but the KECCAK value lanes', and colGroupOrder (lines 401-410) consumes it to group committed columns by kappa source for the guest's col_group_order hint. This contribution packages the exact membership characterization, duplicate-freedom, strictly increasing order, and the placements length bound into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean#L388-L410",
+      "relationship": "Pinned upstream definition of committedColumns (lines 389-391) with its doc comment, and colGroupOrder (lines 401-410) consuming it. The artifact uses these definitions directly and formalizes exact membership, duplicate-freedom, strictly increasing order, and the placements length bound. keccakSlot and keccakOutputColumns are defined in formal/Statement/Verifier/Layout.lean lines 526-532 of the same pin."
+    }
+  ],
+  "research_direction": "Pinned leanVM guest-prover conformance: committedColumns exact membership and order specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the committedColumns definition and doc comment in formal/Statement/LeanVmGuestProver.lean L388-L391.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean#L388-L410",
+        "relationship": "The theorem uses the pinned committedColumns, keccakSlot, and keccakOutputColumns definitions directly. It formalizes exact membership, duplicate-freedom, strictly increasing order, and the placements length bound.",
+        "title": "Pinned leanVM guest-prover committedColumns definition and colGroupOrder consumer"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-14 reports 0 GitHub code-search hits for committedColumns in MuncleUscles/verified-ethereum, 0 issue/PR search hits for committedColumns in that repository, and no submission slug or open-PR title mentioning committedcolumns (577 research slugs and 1,021 open PR titles checked the same day). The pinned upstream defines committedColumns in formal/Statement/LeanVmGuestProver.lean lines 388-391 with the doc comment 'The committed columns: every global column but the KECCAK value lanes', and colGroupOrder (lines 401-410) consumes it to group committed columns by kappa source for the guest's col_group_order hint. This contribution packages the exact membership characterization, duplicate-freedom, strictly increasing order, and the placements length bound into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-committed-columns-spec.json",
+    "reproduce": "With pnp tools pinned at 93453dc4681cf70f8fb83032771a85e4643129d1 and OPEN_MATH_PROBLEM_DIR/OPEN_MATH_VERIFIER_DIR set per the track guide, run: pnp check research/submissions/leanvm-committed-columns-spec.json (static bundle check). The Lean source was also compiled locally against leanVM@b813e679 Statement modules with Lean 4.36.0 before submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa1da6EEDd6e5D81606914F0f10BBC89C831b1DDF",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Candidate mining (0-hit code/issue search dated 2026-12-14), proof drafting, local Lean compilation against the pinned Statement modules, and static bundle check by Muse Spark (Meta AI) in the Muse harness. No external model route was used for this contribution."
+  },
+  "limitations": "Specification of the committed-column list only: exact membership, duplicate-freedom, order, and length bound. It does not prove colGroupOrder's grouping correct, that the placements list itself is well-formed, or anything about the stack commitment the columns feed. The static bundle check validates format and dependency manifests only; hosted Lean verification runs after wallet submission."
+}
